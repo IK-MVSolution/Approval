@@ -1,0 +1,74 @@
+http:
+  routers:
+    cleanroom:
+      rule: PathPrefix(`/api/cleanroom`)
+      service: cleanroom-api
+    material:
+      rule: PathPrefix(`/api/material`)
+      service: material-api
+    import-part:
+      rule: PathPrefix(`/api/import-part`)
+      service: import-part-api
+    prototype:
+      rule: PathPrefix(`/api/prototype`)
+      service: prototype-api
+    nozzle:
+      rule: PathPrefix(`/api/nozzles`)
+      service: nozzle-api
+    adhesive:
+      rule: PathPrefix(`/api/adhesive`)
+      service: adhesive-api
+    internal-change:
+      rule: PathPrefix(`/api/internal-change`)
+      service: internal-change-api
+    measurement:
+      rule: PathPrefix(`/api/measurement`)
+      service: measurement-api
+    default-api:
+      rule: PathPrefix(`/api/`)
+      service: cleanroom-api
+    uploads:
+      rule: PathPrefix(`/uploads/`)
+      service: cleanroom-api
+
+  services:
+    cleanroom-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-cleanroom:5000
+    material-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-material:5000
+    import-part-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-import-part:5000
+    prototype-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-prototype:5000
+    nozzle-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-nozzle:5000
+    adhesive-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-adhesive:5000
+    internal-change-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-internal-change:5000
+    measurement-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend-measurement:5000

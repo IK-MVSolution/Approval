@@ -1,0 +1,16 @@
+{% extends 'admin/base.html' %}
+
+{% block head_css %}
+    {{ super() }}
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='admin/custom.css') }}"
+        {{ admin_csp_nonce_attribute }}
+    >
+{% endblock %}
+
+{% block page_body %}
+    <div class="nhk-admin-layout">
+        {{ super() }}
+    </div>
+{% endblock %}

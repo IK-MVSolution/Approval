@@ -1,0 +1,263 @@
+x-backend-base: &backend-base
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  # env_file:
+  #   - backend/.env.docker
+  environment: &backend-env
+    DATABASE_URL: postgresql://nhk:nhkpass@db:5432/nhk_approval
+    FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:8582}
+    PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8582/api}
+    SKIP_DB_BOOTSTRAP: "0"
+    SKIP_ENV_FILE: "1"
+    GUNICORN_WORKER_CLASS: ${GUNICORN_WORKER_CLASS:-gthread}
+    GUNICORN_WORKERS: ${GUNICORN_WORKERS:-8}
+    GUNICORN_THREADS: ${GUNICORN_THREADS:-8}
+    GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-60}
+    GUNICORN_MAX_REQUESTS: ${GUNICORN_MAX_REQUESTS:-1000}
+    GUNICORN_MAX_REQUESTS_JITTER: ${GUNICORN_MAX_REQUESTS_JITTER:-50}
+    GUNICORN_KEEPALIVE: ${GUNICORN_KEEPALIVE:-5}
+    DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+    DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-10}
+    DB_POOL_TIMEOUT: ${DB_POOL_TIMEOUT:-30}
+    DB_POOL_RECYCLE: ${DB_POOL_RECYCLE:-1800}
+    DB_POOL_PRE_PING: ${DB_POOL_PRE_PING:-true}
+    ENABLE_TASK_QUEUE: "1"
+    ENABLE_EMAIL: ${ENABLE_EMAIL:-1}
+    CELERY_BROKER_URL: redis://redis:6379/0
+    CELERY_RESULT_BACKEND: redis://redis:6379/0
+    AZURE_AD_TENANT_ID: ${AZURE_AD_TENANT_ID:-}
+    AZURE_AD_CLIENT_ID: ${AZURE_AD_CLIENT_ID:-}
+    AZURE_AD_ALLOWED_DOMAINS: ${AZURE_AD_ALLOWED_DOMAINS:-}
+    AZURE_AD_AUTO_PROVISION: ${AZURE_AD_AUTO_PROVISION:-0}
+    AZURE_AD_DEFAULT_ROLE: ${AZURE_AD_DEFAULT_ROLE:-user}
+    MAIL_SERVER: ${MAIL_SERVER:-smtp.gmail.com}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USE_TLS: ${MAIL_USE_TLS:-True}
+    MAIL_USERNAME: ${MAIL_USERNAME:-marketing@company.com}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_DEFAULT_SENDER: ${MAIL_DEFAULT_SENDER:-NHK Approval System <marketing@company.com>}
+  volumes:
+    - ./backend/uploads:/app/uploads
+    - ./backend/doc_counter.json:/app/doc_counter.json
+version: "3.9"
+
+services:
+  redis:
+    image: docker.io/library/redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  db:
+    image: docker.io/library/postgres:16
+    command:
+      [
+        "postgres",
+        "-c",
+        "max_connections=${POSTGRES_MAX_CONNECTIONS:-200}",
+        "-c",
+        "shared_buffers=${POSTGRES_SHARED_BUFFERS:-512MB}",
+        "-c",
+        "work_mem=${POSTGRES_WORK_MEM:-8MB}",
+        "-c",
+        "maintenance_work_mem=${POSTGRES_MAINTENANCE_WORK_MEM:-128MB}",
+        "-c",
+        "effective_cache_size=${POSTGRES_EFFECTIVE_CACHE_SIZE:-2GB}",
+      ]
+    environment:
+      POSTGRES_DB: nhk_approval
+      POSTGRES_USER: nhk
+      POSTGRES_PASSWORD: nhkpass
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nhk -d nhk_approval"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    <<: *backend-base
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${BACKEND_PUBLIC_PORT:-5001}:5000"
+    restart: unless-stopped
+
+  backend-cleanroom:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-cleanroom
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: cleanroom
+    ports:
+      - "5101:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-material:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-material
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: material
+    ports:
+      - "5102:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-import-part:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-import-part
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: import_part
+    ports:
+      - "5103:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-prototype:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-prototype
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: prototype
+    ports:
+      - "5104:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-nozzle:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-nozzle
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: nozzle
+    ports:
+      - "5105:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-adhesive:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-adhesive
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: adhesive
+    ports:
+      - "5106:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-internal-change:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-internal-change
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: internal_change
+    ports:
+      - "5107:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  backend-measurement:
+    <<: *backend-base
+    profiles: ["modular"]
+    container_name: backend-measurement
+    environment:
+      <<: *backend-env
+      MODULE_SCOPE: measurement
+    ports:
+      - "5108:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_BACKEND_PUBLIC_PORT: ${VITE_BACKEND_PUBLIC_PORT:-5001}
+        VITE_AAD_CLIENT_ID: ${VITE_AAD_CLIENT_ID:-}
+        VITE_AAD_TENANT_ID: ${VITE_AAD_TENANT_ID:-}
+        VITE_AAD_REDIRECT_URI: ${VITE_AAD_REDIRECT_URI:-}
+        VITE_AAD_SCOPES: ${VITE_AAD_SCOPES:-}
+        VITE_AAD_AUTHORITY: ${VITE_AAD_AUTHORITY:-}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PUBLIC_PORT:-4475}:4173"
+    restart: unless-stopped
+
+  worker:
+    <<: *backend-base
+    command: celery -A celery_app.celery_app worker --loglevel=INFO
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  gateway:
+    image: docker.io/library/traefik:v3.1
+    command:
+      - "--providers.file.filename=/etc/traefik/dynamic.yml"
+      - "--entrypoints.web.address=:8080"
+      - "--log.level=INFO"
+    ports:
+      - "${GATEWAY_HTTP_PORT:-8582}:8080"
+    volumes:
+      - ./deploy/gateway/traefik.monolith.yml:/etc/traefik/dynamic.yml:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    external: true
+    name: nhk-approval_postgres_data
+  redis_data:

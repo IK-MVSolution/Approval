@@ -1,0 +1,116 @@
+groups:
+  - name: nhk-flow-health
+    interval: 30s
+    rules:
+      - alert: CleanroomHealthDown
+        expr: cleanroom_health_status == 0
+        for: 2m
+        labels:
+          severity: critical
+          module: cleanroom
+        annotations:
+          summary: "Cleanroom flow unhealthy"
+          description: "/api/cleanroom/health returned status!=ok for >2m"
+
+      - alert: MaterialHealthDown
+        expr: material_health_status == 0
+        for: 2m
+        labels:
+          severity: critical
+          module: material
+        annotations:
+          summary: "Material flow unhealthy"
+          description: "/api/material/health returned status!=ok for >2m"
+
+      - alert: PrototypeHealthDown
+        expr: prototype_health_status == 0
+        for: 2m
+        labels:
+          severity: critical
+          module: prototype
+        annotations:
+          summary: "Prototype flow unhealthy"
+          description: "/api/prototype/health failed continuously"
+
+      - alert: NozzleHealthDown
+        expr: nozzle_health_status == 0
+        for: 2m
+        labels:
+          severity: warning
+          module: nozzle
+        annotations:
+          summary: "Nozzle flow unhealthy"
+          description: "/api/nozzles/health failed or timed out"
+
+      - alert: AdhesiveHealthDown
+        expr: adhesive_health_status == 0
+        for: 2m
+        labels:
+          severity: warning
+          module: adhesive
+        annotations:
+          summary: "Adhesive flow unhealthy"
+          description: "/api/adhesive/health failed or timed out"
+
+      - alert: InternalChangeHealthDown
+        expr: internal_change_health_status == 0
+        for: 2m
+        labels:
+          severity: critical
+          module: internal_change
+        annotations:
+          summary: "Internal Change flow unhealthy"
+          description: "/api/internal-change/health failing"
+
+      - alert: MeasurementHealthDown
+        expr: measurement_health_status == 0
+        for: 2m
+        labels:
+          severity: warning
+          module: measurement
+        annotations:
+          summary: "Measurement flow unhealthy"
+          description: "/api/measurement/health failing"
+
+  - name: nhk-flow-backlog
+    interval: 1m
+    rules:
+      - alert: MaterialQueueGrowing
+        expr: material_queue_backlog > 20
+        for: 5m
+        labels:
+          severity: warning
+          module: material
+        annotations:
+          summary: "Material backlog growing"
+          description: "material_queue_backlog has been above 20 records for 5m"
+
+      - alert: CleanroomQueueGrowing
+        expr: cleanroom_queue_backlog > 15
+        for: 5m
+        labels:
+          severity: warning
+          module: cleanroom
+        annotations:
+          summary: "Cleanroom backlog growing"
+          description: "cleanroom_queue_backlog has been above 15 for 5m"
+
+      - alert: InternalChangeQueueGrowing
+        expr: internal_change_queue_backlog > 10
+        for: 5m
+        labels:
+          severity: warning
+          module: internal_change
+        annotations:
+          summary: "Internal Change backlog growing"
+          description: "internal_change_queue_backlog above 10 for 5m"
+
+      - alert: MeasurementQueueGrowing
+        expr: measurement_queue_backlog > 12
+        for: 5m
+        labels:
+          severity: info
+          module: measurement
+        annotations:
+          summary: "Measurement backlog growing"
+          description: "measurement_queue_backlog above 12 for 5m"

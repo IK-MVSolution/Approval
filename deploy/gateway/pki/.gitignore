@@ -1,0 +1,6 @@
+out/
+*.crt
+*.key
+*.srl
+!.gitignore
+!generate_ca_and_server_cert.sh

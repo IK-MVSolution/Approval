@@ -1,0 +1,99 @@
+http:
+  routers:
+    redirect-to-https:
+      rule: HostRegexp(`{host:.+}`)
+      entryPoints:
+        - web
+      middlewares:
+        - https-redirect
+      service: noop@internal
+
+    cleanroom:
+      rule: PathPrefix(`/api/cleanroom`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    material:
+      rule: PathPrefix(`/api/material`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    import-part:
+      rule: PathPrefix(`/api/import-part`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    prototype:
+      rule: PathPrefix(`/api/prototype`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    nozzle:
+      rule: PathPrefix(`/api/nozzles`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    adhesive:
+      rule: PathPrefix(`/api/adhesive`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    internal-change:
+      rule: PathPrefix(`/api/internal-change`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    measurement:
+      rule: PathPrefix(`/api/measurement`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    default-api:
+      rule: PathPrefix(`/api/`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    uploads:
+      rule: PathPrefix(`/uploads/`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: monolith-api
+    frontend:
+      rule: PathPrefix(`/`)
+      entryPoints:
+        - websecure
+      tls: {}
+      service: frontend-service
+
+  middlewares:
+    https-redirect:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    monolith-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend:5000
+
+    frontend-service:
+      loadBalancer:
+        servers:
+          - url: http://frontend:4173
+
+tls:
+  certificates:
+    - certFile: /certs/fullchain.pem
+      keyFile: /certs/privkey.pem

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Measurement Notification</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f6f8fb;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+    }
+    .wrapper {
+      max-width: 680px;
+      margin: 24px auto;
+      padding: 0 12px;
+    }
+    .hero {
+      position: relative;
+      background: linear-gradient(130deg, #111827, #1f2937 55%, #334155);
+      color: #e5e7eb;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+      overflow: hidden;
+    }
+    .hero .icon-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #a855f7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      color: #0b1120;
+      box-shadow: 0 14px 30px rgba(168, 85, 247, 0.35);
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+      margin-left: 0;
+    }
+    .hero h1 {
+      margin: 14px 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      padding-left: 0;
+    }
+    .hero .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+      padding-left: 0;
+    }
+    .card {
+      margin-top: 14px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .label {
+      min-width: 130px;
+      color: #475569;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .value {
+      color: #0f172a;
+      font-size: 14px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .muted {
+      color: #64748b;
+      font-size: 13px;
+    }
+    .cta {
+      text-align: center;
+      margin-top: 18px;
+    }
+    .button {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff !important;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    }
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="hero">
+      <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
+        <tr>
+          <td style="padding-right: 12px; vertical-align: top;">
+            <div class="badge">Measurement Update</div>
+            <h1>มีการอัปเดตคำขอวัดชิ้นงาน</h1>
+            <p class="subtitle">Doc No: {{ measurement.doc_no }}</p>
+          </td>
+          <td style="width: 120px; text-align: right; vertical-align: top;">
+            <div class="icon-circle">📏</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="label">ข้อความ</div>
+        <div class="value">{{ message }}</div>
+      </div>
+      <div class="row">
+        <div class="label">ผู้ร้องขอ</div>
+        <div class="value">{{ measurement.requester_name or "-" }}<br /><span class="muted">{{ measurement.department or "" }}</span></div>
+      </div>
+      <div class="row">
+        <div class="label">วัตถุประสงค์</div>
+        <div class="value">{{ measurement.purpose or "-" }}</div>
+      </div>
+      <div class="row">
+        <div class="label">ชิ้นงาน</div>
+        <div class="value">Part: {{ measurement.part_number or "-" }}<br /><span class="muted">Lot: {{ measurement.lot_number or "-" }}</span></div>
+      </div>
+      <div class="row">
+        <div class="label">ประเภท/จำนวน</div>
+        <div class="value">{{ measurement.measurement_type or "-" }} | Sample Qty: {{ measurement.sample_quantity or "-" }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Due date</div>
+        <div class="value">{{ measurement.due_date or "-" }}</div>
+      </div>
+      <div class="row">
+        <div class="label">สถานะ</div>
+        <div class="value"><span class="pill">{{ measurement.status or "submitted" }}</span></div>
+      </div>
+      {% if measurement.qa_comment %}
+      <div class="row">
+        <div class="label">QA Comment</div>
+        <div class="value">{{ measurement.qa_comment }}</div>
+      </div>
+      {% endif %}
+      {% if measurement.manager_comment %}
+      <div class="row">
+        <div class="label">Manager Comment</div>
+        <div class="value">{{ measurement.manager_comment }}</div>
+      </div>
+      {% endif %}
+
+      <div class="cta">
+        <a class="button" href="{{ view_url }}" target="_blank" rel="noopener">เปิดคำขอ</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      ระบบแจ้งเตือนอัตโนมัติ | NHK Approval System
+    </div>
+  </div>
+</body>
+</html>

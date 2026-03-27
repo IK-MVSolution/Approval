@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Import Part Email Approval</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f4f6fb;
+        padding: 40px 16px;
+        color: #0f172a;
+      }
+      .card {
+        max-width: 520px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+        padding: 32px;
+        text-align: center;
+      }
+      .status {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .status.success {
+        color: #16a34a;
+      }
+      .status.error {
+        color: #dc2626;
+      }
+      .status.warning {
+        color: #f97316;
+      }
+      .doc {
+        margin: 16px 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="status {{ status_class }}">{{ status_message }}</div>
+      <div class="doc">{{ document_no }}</div>
+      <p>{{ detail_message }}</p>
+      {% if view_url %}
+      <a class="cta" href="{{ view_url }}" target="_blank" rel="noopener">
+        เปิดเอกสาร
+      </a>
+      {% endif %}
+    </div>
+  </body>
+</html>

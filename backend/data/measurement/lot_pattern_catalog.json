@@ -1,0 +1,211 @@
+{
+  "sourceWorkbook": "/Users/ik/Downloads/ข้อที่ 1 Data sample + digit lot.xlsx",
+  "families": {
+    "IRIS": {
+      "modelFamily": "Iris",
+      "customerType": "SGT",
+      "digitCodes": [
+        "5",
+        "6",
+        "8",
+        "9",
+        "J",
+        "K",
+        "P",
+        "Q"
+      ],
+      "entries": [
+        {
+          "code": "8",
+          "model": "Irish ST V36.2_UP_SGT"
+        },
+        {
+          "code": "9",
+          "model": "Irish ST V36.2_DN_SGT"
+        },
+        {
+          "code": "5",
+          "model": "Irish ST V20.4_UP"
+        },
+        {
+          "code": "6",
+          "model": "Irish ST V20.4_DN"
+        },
+        {
+          "code": "P",
+          "model": "Irish ST V20.6.2_UP"
+        },
+        {
+          "code": "Q",
+          "model": "Irish ST V20.6.2_DN"
+        },
+        {
+          "code": "J",
+          "model": "Irish ST V20.5.2_UP"
+        },
+        {
+          "code": "K",
+          "model": "Irish ST V20.5.2_DN"
+        }
+      ]
+    },
+    "LITHIUM": {
+      "modelFamily": "Lithium",
+      "customerType": "SGT",
+      "digitCodes": [
+        "3",
+        "4",
+        "X",
+        "Y"
+      ],
+      "entries": [
+        {
+          "code": "3",
+          "model": "3.1_UP"
+        },
+        {
+          "code": "4",
+          "model": "3.1_DN"
+        },
+        {
+          "code": "X",
+          "model": "3.3_UP"
+        },
+        {
+          "code": "Y",
+          "model": "3.3_DN"
+        }
+      ]
+    },
+    "PINE": {
+      "modelFamily": "Pine",
+      "customerType": "SGT",
+      "digitCodes": [
+        "3",
+        "4",
+        "9",
+        "I",
+        "L",
+        "Z"
+      ],
+      "entries": [
+        {
+          "code": "4",
+          "model": "Pine 5.5.2_DN"
+        },
+        {
+          "code": "3",
+          "model": "Pine 5.5.2_UP"
+        },
+        {
+          "code": "L",
+          "model": "Pine 2.2.2_DN_NDV"
+        },
+        {
+          "code": "I",
+          "model": "Pine 2.2.2_UP_NDV"
+        },
+        {
+          "code": "9",
+          "model": "Pine 5.2.6_DN_NFT"
+        },
+        {
+          "code": "Z",
+          "model": "Pine 5.2.6_UP_NFT"
+        }
+      ]
+    },
+    "RANSEUR": {
+      "modelFamily": "Ranseur",
+      "customerType": "SGT",
+      "digitCodes": [
+        "J",
+        "N"
+      ],
+      "entries": [
+        {
+          "code": "J",
+          "model": "Ranseur_V1.0_UP"
+        },
+        {
+          "code": "N",
+          "model": "Ranseur_V1.0_DN"
+        }
+      ]
+    },
+    "TRIDENT 3.X.X": {
+      "modelFamily": "Trident 3.x.x",
+      "customerType": "SGT",
+      "digitCodes": [
+        "7",
+        "E",
+        "F",
+        "Z"
+      ],
+      "entries": [
+        {
+          "code": "7",
+          "model": "Trident v3.2_UP_KAME"
+        },
+        {
+          "code": "Z",
+          "model": "Trident v3.2_DN_KAME"
+        },
+        {
+          "code": "E",
+          "model": "Trident v3.2.1_UP_KAME"
+        },
+        {
+          "code": "F",
+          "model": "Trident v3.2.1_DN_KAME"
+        }
+      ]
+    },
+    "TRIDENT 4.X.X": {
+      "modelFamily": "Trident 4.x.x",
+      "customerType": "SGT",
+      "digitCodes": [
+        "1",
+        "2",
+        "L",
+        "S"
+      ],
+      "entries": [
+        {
+          "code": "1",
+          "model": "Trident v4.2.2_UP_KAME"
+        },
+        {
+          "code": "L",
+          "model": "Trident v4.2.2_UP_NDV"
+        },
+        {
+          "code": "2",
+          "model": "Trident v4.2.1_DN_KAME"
+        },
+        {
+          "code": "S",
+          "model": "Trident v4.2.1_DN_NDV"
+        }
+      ]
+    },
+    "KAGRA": {
+      "modelFamily": "KAGRA",
+      "customerType": "WD",
+      "digitCodes": [
+        "A",
+        "B"
+      ],
+      "entries": [
+        {
+          "code": "A",
+          "model": "Kagra-LN05_UP"
+        },
+        {
+          "code": "B",
+          "model": "Kagra-LN05_DN"
+        }
+      ]
+    }
+  }
+}

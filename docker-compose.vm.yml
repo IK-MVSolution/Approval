@@ -1,0 +1,137 @@
+version: "3.9"
+
+x-backend-base: &backend-base
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  environment: &backend-env
+    DATABASE_URL: postgresql://nhk:nhkpass@db:5432/nhk_approval
+    FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-https://localhost:8443}
+    PUBLIC_API_URL: ${PUBLIC_API_URL:-https://localhost:8443/api}
+    SKIP_DB_BOOTSTRAP: "0"
+    SKIP_ENV_FILE: "1"
+    GUNICORN_WORKER_CLASS: ${GUNICORN_WORKER_CLASS:-gthread}
+    GUNICORN_WORKERS: ${GUNICORN_WORKERS:-8}
+    GUNICORN_THREADS: ${GUNICORN_THREADS:-8}
+    GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-60}
+    GUNICORN_MAX_REQUESTS: ${GUNICORN_MAX_REQUESTS:-1000}
+    GUNICORN_MAX_REQUESTS_JITTER: ${GUNICORN_MAX_REQUESTS_JITTER:-50}
+    GUNICORN_KEEPALIVE: ${GUNICORN_KEEPALIVE:-5}
+    DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+    DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-10}
+    DB_POOL_TIMEOUT: ${DB_POOL_TIMEOUT:-30}
+    DB_POOL_RECYCLE: ${DB_POOL_RECYCLE:-1800}
+    DB_POOL_PRE_PING: ${DB_POOL_PRE_PING:-true}
+    ENABLE_TASK_QUEUE: "1"
+    ENABLE_EMAIL: ${ENABLE_EMAIL:-1}
+    CELERY_BROKER_URL: redis://redis:6379/0
+    CELERY_RESULT_BACKEND: redis://redis:6379/0
+    AZURE_AD_TENANT_ID: ${AZURE_AD_TENANT_ID:-}
+    AZURE_AD_CLIENT_ID: ${AZURE_AD_CLIENT_ID:-}
+    AZURE_AD_ALLOWED_DOMAINS: ${AZURE_AD_ALLOWED_DOMAINS:-}
+    AZURE_AD_AUTO_PROVISION: ${AZURE_AD_AUTO_PROVISION:-0}
+    AZURE_AD_DEFAULT_ROLE: ${AZURE_AD_DEFAULT_ROLE:-user}
+    MAIL_SERVER: ${MAIL_SERVER:-smtp.gmail.com}
+    MAIL_PORT: ${MAIL_PORT:-587}
+    MAIL_USE_TLS: ${MAIL_USE_TLS:-True}
+    MAIL_USERNAME: ${MAIL_USERNAME:-marketing@company.com}
+    MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    MAIL_DEFAULT_SENDER: ${MAIL_DEFAULT_SENDER:-NHK Approval System <marketing@company.com>}
+  volumes:
+    - ./backend/uploads:/app/uploads
+    - ./backend/doc_counter.json:/app/doc_counter.json
+
+services:
+  redis:
+    image: docker.io/library/redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  db:
+    image: docker.io/library/postgres:16
+    command:
+      [
+        "postgres",
+        "-c",
+        "max_connections=${POSTGRES_MAX_CONNECTIONS:-200}",
+      ]
+    environment:
+      POSTGRES_DB: nhk_approval
+      POSTGRES_USER: nhk
+      POSTGRES_PASSWORD: nhkpass
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nhk -d nhk_approval"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    <<: *backend-base
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "${BACKEND_PUBLIC_PORT:-5001}:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_BACKEND_PUBLIC_PORT: ${VITE_BACKEND_PUBLIC_PORT:-5001}
+        VITE_AAD_CLIENT_ID: ${VITE_AAD_CLIENT_ID:-}
+        VITE_AAD_TENANT_ID: ${VITE_AAD_TENANT_ID:-}
+        VITE_AAD_REDIRECT_URI: ${VITE_AAD_REDIRECT_URI:-}
+        VITE_AAD_SCOPES: ${VITE_AAD_SCOPES:-}
+        VITE_AAD_AUTHORITY: ${VITE_AAD_AUTHORITY:-}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PUBLIC_PORT:-4475}:4173"
+    restart: unless-stopped
+
+  worker:
+    <<: *backend-base
+    command: celery -A celery_app.celery_app worker --loglevel=INFO
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+
+  gateway:
+    image: docker.io/library/traefik:v3.1
+    command:
+      - "--providers.file.filename=/etc/traefik/dynamic.yml"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--log.level=INFO"
+    ports:
+      - "${GATEWAY_HTTP_PORT:-8080}:80"
+      - "${GATEWAY_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./deploy/gateway/traefik.monolith.tls.yml:/etc/traefik/dynamic.yml:ro
+      - ./deploy/gateway/certs:/certs:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    external: true
+    name: nhk-approval_postgres_data
+  redis_data:

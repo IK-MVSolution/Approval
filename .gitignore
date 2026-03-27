@@ -1,0 +1,68 @@
+.repo-backups/
+.cursor/
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+
+# Local environment and secret files
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.*
+!backend/.env.docker.example
+!backend/.env.example
+frontend/.env
+frontend/.env.local
+frontend/.env.*
+!frontend/.env.example
+
+# Local environments and dependencies
+.venv/
+venv/
+.codex-venv/
+backend/.venv/
+backend/venv/
+backend/venv_wsl/
+backend/venv_wsl_new/
+frontend/node_modules/
+
+# Build outputs, caches, and temp files
+dist/
+frontend/dist/
+backend/.vite/
+.pycache/
+tmp/
+tmp_digit_images/
+migrations_tmp/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Runtime state and generated local data
+backend/logs/
+backend/uploads/**
+!backend/uploads/.gitignore
+uploads/
+backend/app.db
+backend/instance/
+backend/routes.txt
+backend_full_log.txt
+cookie.txt
+
+# TLS / PKI material
+deploy/gateway/certs/**
+!deploy/gateway/certs/.gitignore
+deploy/gateway/pki/out/
+
+# Local frontend artifacts
+frontend/src/user.json
+frontend/src/backend.code-workspace
+frontend/public/email-progress/
+
+# Customer-facing / internal docs kept out of the source repo
+docs/
+DEPLOYMENT_CHECKLIST_CUSTOMER.md
+DEPLOYMENT_GUIDE_CUSTOMER.md
+HOW_TO_RUN.md

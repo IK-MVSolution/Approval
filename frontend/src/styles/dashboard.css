@@ -1,0 +1,135 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe8c2 100%);
+  padding: 40px 60px;
+  font-family: "Poppins", sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-left h1 {
+  font-size: 22px;
+  color: #333;
+  font-weight: 600;
+}
+
+.nhk-logo {
+  width: 60px;
+}
+
+.back-btn {
+  background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(67, 160, 71, 0.25);
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(67, 160, 71, 0.35);
+}
+
+/* Summary cards */
+.summary-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(255, 153, 51, 0.1);
+  transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 153, 51, 0.15);
+}
+
+.summary-card h3 {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.summary-card p {
+  font-size: 20px;
+  color: #43a047;
+  font-weight: 600;
+}
+
+/* Chart section */
+.chart-section {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 50px;
+}
+
+.chart-section h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Table section */
+.table-section h2 {
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.recent-table th,
+.recent-table td {
+  text-align: left;
+  padding: 12px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status.pending {
+  background: #ffa000;
+}
+
+.status.approved {
+  background: #43a047;
+}
+
+.status.rejected {
+  background: #e53935;
+}

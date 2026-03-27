@@ -1,0 +1,47 @@
+http:
+  routers:
+    cleanroom:
+      rule: PathPrefix(`/api/cleanroom`)
+      service: monolith-api
+    material:
+      rule: PathPrefix(`/api/material`)
+      service: monolith-api
+    import-part:
+      rule: PathPrefix(`/api/import-part`)
+      service: monolith-api
+    prototype:
+      rule: PathPrefix(`/api/prototype`)
+      service: monolith-api
+    nozzle:
+      rule: PathPrefix(`/api/nozzles`)
+      service: monolith-api
+    adhesive:
+      rule: PathPrefix(`/api/adhesive`)
+      service: monolith-api
+    internal-change:
+      rule: PathPrefix(`/api/internal-change`)
+      service: monolith-api
+    measurement:
+      rule: PathPrefix(`/api/measurement`)
+      service: monolith-api
+    default-api:
+      rule: PathPrefix(`/api/`)
+      service: monolith-api
+    uploads:
+      rule: PathPrefix(`/uploads/`)
+      service: monolith-api
+    frontend:
+      rule: PathPrefix(`/`)
+      service: frontend-service
+
+  services:
+    monolith-api:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: http://backend:5000
+
+    frontend-service:
+      loadBalancer:
+        servers:
+          - url: http://frontend:4173

@@ -1,0 +1,42 @@
+{
+  "sourceFile": "MFG2 Measurement request (Special).xlsx",
+  "zones": [
+    "CLA",
+    "DSA",
+    "SUS",
+    "OQA"
+  ],
+  "processes": [
+    "CLA",
+    "LBF",
+    "FXF",
+    "Laser",
+    "GLF",
+    "DSA",
+    "ADJ/FPP",
+    "OQA"
+  ],
+  "measurementParameters": [
+    "Trial PR 20 Pcs.",
+    "Trial GL 20 Pcs.",
+    "Trial GL/PR 20/20 Pcs.",
+    "Master Corr P/R 5 Fr",
+    "Master Corr GL 1 Fr",
+    "Rail height & Rail Angle",
+    "Tab Height + Tab twist + Step",
+    "Rail height + Tab Height + Tab twist + Step F + Sag",
+    "PZT All Spec & AG + GND Height",
+    "LASER Texture Location",
+    "Laser texure location",
+    "AG Height",
+    "PZT All spec + GND height + NCA Thickness",
+    "Lift test + Shear test",
+    "DCF",
+    "Withstand Voltage ( Micro + Milli )",
+    "Trial GL 20 Pcs. PR 20 Pcs.",
+    "Trial  PR 20 Pcs.",
+    "Master GL 1 fr",
+    "Trial  GL 20 Pcs.",
+    "Stiffness"
+  ]
+}

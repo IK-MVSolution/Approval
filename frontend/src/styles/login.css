@@ -1,0 +1,206 @@
+/* =========================================================
+ 🟩 NHK Login Page Style
+ Clean, Centered, and Production-Ready Layout
+========================================================= */
+
+/* 🌍 Global Reset */
+.login-container * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+ ✅ Layout – Full Page Container
+========================================================= */
+.login-container {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef3f7 100%);
+}
+
+/* =========================================================
+ 🧱 Login Card
+========================================================= */
+.login-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 950px;
+  max-width: 95%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* =========================================================
+ ✳️ Left Section – Form
+========================================================= */
+.login-left {
+  flex: 1;
+  padding: 60px 50px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* =========================================================
+ 🧾 Form Fields
+========================================================= */
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background-color: #f9fafb;
+  transition: border-color 0.3s ease;
+}
+
+input:focus {
+  border-color: #009141;
+  box-shadow: 0 0 6px rgba(0, 145, 65, 0.2);
+}
+
+/* =========================================================
+ 🟩 Login Button
+========================================================= */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #009141;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  background: #007835;
+  box-shadow: 0 6px 15px rgba(0, 145, 65, 0.25);
+}
+
+/* =========================================================
+ 🔹 Row: Remember + Forgot Password
+========================================================= */
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #475569;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.forgot-link {
+  color: #007bff;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+  color: #0056b3;
+}
+
+/* =========================================================
+ 🧡 Right Section – NHK Logo
+========================================================= */
+.login-right {
+  flex: 1;
+  background: #fff7ed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px;
+}
+
+.login-right img {
+  width: 160px;
+  margin-bottom: 20px;
+}
+
+.login-right h3 {
+  color: #d84315;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.login-right p {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* =========================================================
+ 📱 Responsive Design
+========================================================= */
+@media (max-width: 768px) {
+  .login-card {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .login-left {
+    padding: 40px 30px;
+  }
+
+  .login-right {
+    padding: 30px 20px;
+  }
+}
+
+/* =========================================================
+ ✨ Animation
+========================================================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

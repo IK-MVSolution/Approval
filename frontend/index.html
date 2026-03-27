@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NHK SPRING APPROVAL SYSTEM</title>
+
+    <!-- ✅ Favicon -->
+    <link rel="icon" type="image/png" href="/vite.svg" />
+
+    <!-- ✅ Font: Poppins/Inter (local/system fallback) -->
+
+    <script src="/tailwindcss.js"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        important: ".fromreview",
+        corePlugins: { preflight: false },
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4f46e5",
+              secondary: "#6366f1",
+              success: "#10b981",
+              danger: "#ef4444",
+              "background-light": "#f3f4f6",
+              "background-dark": "#111827",
+              "paper-light": "#ffffff",
+              "paper-dark": "#1f2937",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
+              glow: "0 0 10px rgba(79, 70, 229, 0.2)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- ✅ Primary Color Theme -->
+    <style>
+      body {
+        background-color: #f6f9fc;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

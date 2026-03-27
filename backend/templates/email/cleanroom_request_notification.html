@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NHK Clean Room Request</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #f4f6fb;
+        padding: 24px;
+        color: #0f172a;
+      }
+      .wrapper {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #0891b2, #6366f1);
+        color: #ffffff;
+        padding: 20px 28px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .content {
+        padding: 28px;
+        line-height: 1.6;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 16px 0 24px;
+      }
+      .info-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px 16px;
+        background: #f8fafc;
+      }
+      .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #64748b;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .value {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .button {
+        display: inline-block;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #ffffff !important;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .footer {
+        padding: 16px 28px 28px;
+        font-size: 12px;
+        color: #94a3b8;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="header">
+        <h1>Clean Room Request รอการอนุมัติ</h1>
+        <p style="margin: 4px 0 0; opacity: 0.9">
+          ผู้ยื่น {{ requester_name }} ส่งเอกสารใหม่เข้าระบบ
+        </p>
+      </div>
+      <div class="content">
+        <p>
+          เรียนทีม QA,<br />
+          กรุณาช่วยตรวจสอบคำขอ Clean Room ตามรายละเอียดด้านล่าง และคลิกปุ่ม
+          Approve เพื่อเข้าสู่ระบบและดำเนินการ
+        </p>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="label">Document No.</div>
+            <div class="value">{{ document.doc_no }}</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Part Name</div>
+            <div class="value">{{ document.part_name or "-" }}</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Reason</div>
+            <div class="value">{{ document.reason or "-" }}</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Requested Date</div>
+            <div class="value">{{ document.issue_date or "-" }}</div>
+          </div>
+        </div>
+
+        <p style="margin-bottom: 24px">
+          คลิกปุ่มด้านล่างเพื่อเปิดเอกสารในระบบ NHK Approval System
+        </p>
+        <a class="button" href="{{ approval_link }}" target="_blank" rel="noopener">
+          เปิดเอกสาร & Approve
+        </a>
+      </div>
+      <div class="footer">
+        อีเมลนี้เป็นระบบอัตโนมัติจาก NHK Approval System · หากมีข้อสงสัยโปรดติดต่อ
+        Digital Ops
+      </div>
+    </div>
+  </body>
+</html>

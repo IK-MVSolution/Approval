@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Import Part Notification</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #ffffff;
+        color: #111111;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+      p {
+        margin: 0 0 14px 0;
+        line-height: 1.5;
+        font-size: 15px;
+      }
+      .link a {
+        color: #0057b8;
+        text-decoration: underline;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+      }
+      th,
+      td {
+        border: 1px solid #8d8d8d;
+        padding: 8px 6px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 13px;
+      }
+      th {
+        background: #f1f1f1;
+        font-weight: 700;
+      }
+      .photo {
+        max-width: 44px;
+        max-height: 44px;
+        display: block;
+        margin: 0 auto;
+      }
+      .note {
+        color: #cc0000;
+        font-style: italic;
+        margin: 10px 0 12px 0;
+      }
+      .signature {
+        font-size: 14px;
+        line-height: 1.35;
+        margin: 0 0 14px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p>Dear {{ document.requester_name or "Requester" }},</p>
+      <p>{{ message }}</p>
+      <p>
+        Please review document no. <a href="{{ view_url }}">[{{ document.doc_no }}]</a> from the link below.
+      </p>
+      <p class="link">
+        <a href="{{ view_url }}">[ Link of Document detail ]</a>
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Document no.</th>
+            <th>Customer</th>
+            <th>Part name</th>
+            <th>Part detail</th>
+            <th>Part photo</th>
+            <th>Location detail</th>
+            <th>Requester</th>
+            <th>Req. Section</th>
+            <th>Import date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ document.doc_no or "-" }}</td>
+            <td>{{ document.customer or "-" }}</td>
+            <td>{{ document.part_name or "-" }}</td>
+            <td>{{ document.part_detail or "-" }}</td>
+            <td>
+              {% if photo_src or photo_url %}
+              <img src="{{ photo_src or photo_url }}" alt="part photo" class="photo" />
+              {% else %}
+              -
+              {% endif %}
+            </td>
+            <td>{{ document.location or "-" }}</td>
+            <td>{{ document.requester_name or "-" }}</td>
+            <td>{{ document.requester_section or "-" }}</td>
+            <td>{{ document.import_date or document.issue_date or "-" }}</td>
+            <td>{{ document.status or "-" }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        Please note : Please remove outside packaging or paper before entry to Cleanroom.<br />
+        โปรดทำการนำ บรรจุภัณฑ์ภายนอกหรือกระดาษออกก่อนนำเข้าคลีนรูมทุกครั้ง.
+      </p>
+      <div class="signature">
+        <p>
+          Sincerely,<br />
+          KITTANA JAROENWATTANAWANIT (BANK)<br />
+          Process Quality &amp; Contam Engineer<br />
+          QA Section<br />
+          DDS Division<br />
+          NHK SPRING (THAILAND)
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

@@ -66,3 +66,13 @@ docs/
 DEPLOYMENT_CHECKLIST_CUSTOMER.md
 DEPLOYMENT_GUIDE_CUSTOMER.md
 HOW_TO_RUN.md
+
+# Admin and test scripts with sensitive data
+backend/reset_admin.py
+backend/test_db_connection.py
+
+# Data files that may contain sensitive information
+*.xlsx
+*.xls
+backend/cleanroom*.xlsx
+backend/data/

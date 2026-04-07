@@ -1,4 +1,4 @@
-# NHK Aproval Project
+# Aproval Project
 
 ## การติดตั้งและรันโปรเจค
 
